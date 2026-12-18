@@ -2,102 +2,122 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>SaveMou Web App</title>
+<title>SaveMou App</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
-:root{--bg:#f3f4f9;--card:#fff;--tx:#12172b;--mut:#68718c;--bd:#e2e5ef;--soft:#eef0f7;--g:linear-gradient(125deg,#5a55ee 0%,#2f7de1 55%,#12b5cb 100%);--ok:#0c9467;--wa:#c27d05;--er:#d63a3a;--sh:0 1px 2px rgba(20,28,60,.05),0 8px 24px -12px rgba(20,28,60,.12)}
-@media(prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#131a2e;--tx:#e8ecf6;--mut:#8a93b0;--bd:#232c47;--soft:#1a2240;--ok:#34d3a0;--wa:#f2b33d;--er:#f47373;--sh:none}}
+:root{--bg:#0a1126;--card:#121a35;--tx:#eaf0ff;--mut:#8b97bd;--bd:#202b50;--soft:#1a2547;--g:linear-gradient(135deg,#4b86ff 0%,#2a5fe0 52%,#173a9e 100%);--hx:#fff;--btn:linear-gradient(135deg,#4b86ff,#2a5fe0);--btx:#fff;--ring:#5b92ff;--ok:#3ddc9a;--wa:#f5b942;--er:#ff7b7b;--sh:none;--glow:radial-gradient(120% 55% at 50% -12%,#2f6bf0 0%,rgba(47,107,240,0) 62%);--c1:#5b92ff;--c2:#35d0e0;--c3:#8b7bff;--c4:#f5b942;--c5:#8b97bd;--nav:rgba(18,26,53,.9)}
+[data-theme=hijau]{--bg:#eceee3;--card:#fbfbf6;--tx:#14261c;--mut:#6a766b;--bd:#dde1d2;--soft:#e5e9da;--g:#17402d;--hx:#fff;--btn:#17402d;--btx:#fff;--ring:#2e7d52;--ok:#2e7d52;--wa:#b8800a;--er:#c9403a;--sh:0 1px 2px rgba(20,38,28,.05),0 12px 28px -16px rgba(20,38,28,.25);--glow:none;--c1:#17402d;--c2:#4f8f6a;--c3:#9bc4a5;--c4:#c8d6a0;--c5:#8a9a8c;--nav:rgba(251,251,246,.93)}
+[data-theme=lime]{--bg:#0d1b0a;--card:#15270f;--tx:#eaf6d6;--mut:#8fa57a;--bd:#23391a;--soft:#1c3114;--g:linear-gradient(145deg,#dcf84c,#9ed320);--hx:#12220a;--btn:linear-gradient(145deg,#dcf84c,#9ed320);--btx:#12220a;--ring:#c5ee3a;--ok:#b6ef3a;--wa:#ffc247;--er:#ff7a6b;--sh:none;--glow:radial-gradient(120% 50% at 50% -12%,rgba(197,238,58,.38) 0%,transparent 62%);--c1:#c5ee3a;--c2:#7fb82a;--c3:#4e8a1e;--c4:#ffc247;--c5:#8fa57a;--nav:rgba(21,39,15,.92)}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);-webkit-font-smoothing:antialiased}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background-color:var(--bg);background-image:var(--glow);background-repeat:no-repeat;color:var(--tx);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);-webkit-font-smoothing:antialiased}
 .num{font-family:'Space Grotesk','Plus Jakarta Sans',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-header{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--bd)}
-.logo{font:700 19px 'Space Grotesk',sans-serif;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
-#tn{display:none;gap:4px;flex:1}
-.tb{border:0;background:none;color:var(--mut);font:600 14px 'Plus Jakarta Sans',sans-serif;padding:9px 14px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px}
+header{display:flex;align-items:center;gap:10px;padding:14px 18px}
+.logo{font:700 19px 'Space Grotesk',sans-serif;color:var(--tx);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.logo:before{content:"";width:22px;height:22px;border-radius:7px;background:var(--btn)}
+#tn{display:none;gap:4px;flex:1;margin-left:14px}
+.tb{border:0;background:none;color:var(--mut);font:600 14px 'Plus Jakarta Sans',sans-serif;padding:9px 14px;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .tb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tb.on{color:var(--tx);background:var(--soft)}
-.tb.on svg{stroke:#4f6cf0}
+.tb.on{color:var(--tx);background:var(--soft)}.tb.on svg{stroke:var(--ring)}
+.pip{border:1px solid var(--bd);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--tx);font:600 13px 'Plus Jakarta Sans',sans-serif;padding:8px 13px;border-radius:99px;cursor:pointer}
 #st{margin-left:auto;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
 #st:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.sp{flex:1}
 main{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;min-height:0;scrollbar-width:none}
 main::-webkit-scrollbar{display:none}
-section{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:22px 16px 28px}
+section{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:8px 16px 130px}
 .w{max-width:940px;margin:0 auto}
-h2{margin:0 0 16px;font-size:24px;font-weight:800;letter-spacing:-.02em}
-#bn{display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+h2{margin:6px 0 16px;font-size:26px;font-weight:800;letter-spacing:-.03em}
+#bn{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:30px;padding:8px 8px;display:flex;align-items:center;z-index:5;box-shadow:0 14px 34px -12px rgba(0,0,0,.45)}
 #bn .tb{flex:1;flex-direction:column;gap:3px;font-size:11px;padding:7px 2px}
-@media(min-width:800px){#tn{display:flex}#bn{display:none}header{padding:12px 28px}section{padding:28px 28px 40px}}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
-.top{display:grid;gap:14px;margin-bottom:14px}
-@media(min-width:800px){.top{grid-template-columns:1.15fr 1fr}}
-.hero{background:var(--g);color:#fff;border:0;margin:0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.ring{position:relative;width:132px;height:132px;flex:none}
-.ring svg{width:100%;height:100%}
-.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15}
-.ring .c b{font-size:19px}.ring .c small{color:rgba(255,255,255,.8);font-size:11px}
-.hero .t{flex:1;min-width:150px}
-.hero .t .big{font-size:32px;font-weight:700;margin:2px 0 8px}
-.hero small{color:rgba(255,255,255,.85)}
-.pill{display:inline-block;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700;background:rgba(255,255,255,.22);color:#fff}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:13px;box-shadow:var(--sh)}
+#bn .tb.on{background:none}
+.fab{flex:none;width:60px;height:60px;border-radius:50%;background:var(--btn);border:0;margin:-30px 6px 0;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 22px -6px rgba(0,0,0,.5)}
+.fab svg{width:26px;height:26px;fill:none;stroke:var(--btx);stroke-width:2.3;stroke-linecap:round}
+@media(min-width:800px){#tn{display:flex}#bn{display:none}header{padding:16px 32px}section{padding:12px 32px 48px}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.hero{background:var(--g);color:var(--hx);border:0;border-radius:28px;padding:24px}
+.hero small{color:inherit;opacity:.78}
+.hero .big{font-size:40px;font-weight:700;margin:4px 0 12px;letter-spacing:-.03em}
+.pill{display:inline-block;padding:5px 13px;border-radius:99px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--hx) 16%,transparent)}
+.hb{height:9px;border-radius:9px;background:color-mix(in srgb,var(--hx) 24%,transparent);margin:18px 0 16px;position:relative}
+.hb i{display:block;height:100%;border-radius:9px;background:var(--hx)}
+.hb span{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--hx)}
+.hs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hs b{display:block;font-size:15px;margin-top:2px}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 16px}
+.qb{border:0;background:none;color:var(--tx);font:600 12px 'Plus Jakarta Sans',sans-serif;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
+.qb span{width:58px;height:58px;border-radius:50%;background:var(--btn);display:flex;align-items:center;justify-content:center}
+.qb svg{width:24px;height:24px;fill:none;stroke:var(--btx);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ban{border-left:4px solid var(--ok)}.ban.bad{border-left-color:var(--er)}.ban b{display:block;margin-bottom:2px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(min-width:800px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;box-shadow:var(--sh)}
 .stat small{font-size:12px}.stat b{display:block;font-size:20px;margin-top:3px}
 .mut,small{color:var(--mut)}
+.donut{width:136px;height:136px;border-radius:50%;position:relative;flex:none}
+.donut:after{content:"";position:absolute;inset:24px;background:var(--card);border-radius:50%}
+.dc{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.dc b{font-size:15px}.lg{flex:1;min-width:150px;display:grid;gap:8px;font-size:13px}
+.lg div{display:flex;align-items:center;gap:8px}.lg i{width:10px;height:10px;border-radius:50%;flex:none}.lg span{margin-left:auto;color:var(--mut)}
 label{display:block;font-size:13px;font-weight:600;margin:14px 0 5px}
-input,select{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:500 15px 'Plus Jakarta Sans',sans-serif}
-input:focus,select:focus{outline:2px solid #5a55ee;outline-offset:1px}
-.btn{border:0;background:var(--g);color:#fff;font:700 15px 'Plus Jakarta Sans',sans-serif;padding:13px 20px;border-radius:11px;cursor:pointer;margin-top:16px}
+input,select{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--soft);color:var(--tx);font:500 15px 'Plus Jakarta Sans',sans-serif}
+input:focus,select:focus{outline:2px solid var(--ring);outline-offset:1px}
+.btn{border:0;background:var(--btn);color:var(--btx);font:700 15px 'Plus Jakarta Sans',sans-serif;padding:14px 22px;border-radius:99px;cursor:pointer;margin-top:16px}
 .btn.alt{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .cal .h{font-size:12px;color:var(--mut);text-align:center;padding-bottom:2px}
-.d{--zc:var(--mut);border:1px solid var(--bd);border-left:3px solid var(--zc);border-radius:10px;padding:6px 6px 7px;min-height:78px;cursor:pointer;background:var(--card);display:flex;flex-direction:column;gap:3px}
+.d{--zc:var(--mut);border:1px solid var(--bd);border-left:3px solid var(--zc);border-radius:12px;padding:6px 6px 7px;min-height:78px;cursor:pointer;background:var(--soft);display:flex;flex-direction:column;gap:3px}
 .d.ok{--zc:var(--ok)}.d.wa{--zc:var(--wa)}.d.er{--zc:var(--er)}.d.fu{--zc:var(--bd)}
-.d.now{background:var(--soft);box-shadow:0 0 0 2px #5a55ee}
+.d.now{background:var(--card);box-shadow:0 0 0 2px var(--ring)}
 .dh{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
 .dv{font-size:13px;font-weight:700}.d small{font-size:10.5px}
-.pb{height:4px;border-radius:9px;background:var(--soft);overflow:hidden}.pb i{display:block;height:100%;background:var(--zc)}
+.pb{height:4px;border-radius:9px;background:var(--bd);overflow:hidden}.pb i{display:block;height:100%;background:var(--zc)}
 @media(min-width:800px){.d{min-height:92px;padding:9px}.dv{font-size:15px}.d small{font-size:12px}}
 .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:12px}
 .leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .bars{display:flex;align-items:flex-end;gap:5px;height:140px;margin-top:14px}
 .col{flex:1;height:100%;position:relative;display:flex;align-items:flex-end}
-.col .b{width:100%;background:var(--g);border-radius:5px 5px 0 0;min-height:2px}.col .b.er{background:var(--er)}
+.col .b{width:100%;background:var(--g);border-radius:6px 6px 0 0;min-height:2px}.col .b.er{background:var(--er)}
 .col .m{position:absolute;left:-1px;right:-1px;height:2px;background:var(--tx);opacity:.35}
 .tag{display:inline-block;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700;background:var(--soft)}
 .tag.ok{color:var(--ok)}.tag.wa{color:var(--wa)}.tag.er{color:var(--er)}
-.tx{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.tx{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);font-size:14px}
 .tx:last-child{border:0}
-.seg{display:flex;background:var(--soft);padding:4px;border-radius:12px;gap:4px}
-.seg button{flex:1;border:0;background:none;color:var(--mut);font:600 14px 'Plus Jakarta Sans',sans-serif;padding:10px;border-radius:9px;cursor:pointer}
-.seg button.on{background:var(--card);color:var(--tx);box-shadow:var(--sh)}
+.seg{display:flex;background:var(--soft);padding:4px;border-radius:99px;gap:4px}
+.seg button{flex:1;border:0;background:none;color:var(--mut);font:600 14px 'Plus Jakarta Sans',sans-serif;padding:10px;border-radius:99px;cursor:pointer}
+.seg button.on{background:var(--btn);color:var(--btx)}
 .verdict{font-size:17px;font-weight:700;margin:12px 0 6px;line-height:1.4}
 .arrow{color:var(--mut);margin:0 4px}
-#gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;z-index:9;text-align:center}
-#gate .card{max-width:380px}
-#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:10}
+.del{border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;padding:0 4px 0 10px;line-height:1}
+#gate{position:fixed;inset:0;z-index:9;overflow-y:auto;background-color:var(--bg);background-image:var(--glow);background-repeat:no-repeat;display:flex;justify-content:center;padding:26px 22px}
+.land{max-width:420px;width:100%;margin:auto 0}
+.land h1{font-size:42px;line-height:1.06;letter-spacing:-.035em;margin:26px 0 12px}.land h1 em{font-style:normal;color:var(--ring)}
+.land p{color:var(--mut);line-height:1.55;margin:0 0 18px}
+.feat{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.feat li{display:flex;gap:10px;align-items:center;font-size:14px}.feat li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ring)}
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:10}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-.pip{border:1px solid var(--bd);background:var(--card);color:var(--tx);font:600 13px 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:10px;cursor:pointer}
-.cr{display:grid;grid-template-columns:84px 1fr auto;gap:10px;align-items:center;font-size:13px;margin-top:12px}
-.del{border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;padding:0 4px;line-height:1}
 .hid{display:none!important}
 @media(prefers-reduced-motion:reduce){main{scroll-behavior:auto}#toast{transition:none}}
 </style>
 </head>
 <body>
-<div id="gate"><div class="card">
-<div class="logo" style="font-size:28px">SaveMou App</div>
-<p class="mut">Datamu disimpan di file Google Sheets milikmu sendiri, tanpa server perantara.</p>
-<button class="btn" id="login">Masuk dengan Google</button>
-<p id="gerr" class="mut" style="font-size:13px"></p>
-</div></div>
+<div id="gate"><div class="land">
+<div class="logo">SaveMou App</div>
+<h1>Uangmu,<br><em>lebih tertata.</em></h1>
+<p>Bagi uang per hari, pantau lewat kalender, dan cek dampaknya sebelum membeli. Datamu tersimpan di Google Sheets milikmu sendiri.</p>
+<div class="card hero" style="margin:0"><small>Sisa jatah hari ini</small><div class="big num">Rp38.500</div><span class="pill">Di bawah target</span>
+<div class="hb"><i style="width:36%"></i><span style="left:70%"></span></div>
+<div class="hs"><div><small>Terpakai</small><b class="num">Rp21.500</b></div><div><small>Target</small><b class="num">Rp42.000</b></div><div><small>Batas</small><b class="num">Rp60.000</b></div></div></div>
+<ul class="feat"><li>Batas harian menyesuaikan otomatis</li><li>Kalender hijau, kuning, merah</li><li>Cek sebelum beli dan skor kesehatan</li></ul>
+<button class="btn" id="login" style="width:100%">Mulai dengan Google</button>
+<p id="gerr" style="font-size:13px;margin-top:12px"></p></div></div>
 
-<header><span class="logo">SaveMou App</span><nav id="tn"></nav><button class="pip hid" id="pipb" onclick="floatWin()">Jendela mengambang</button><span id="st">Belum tersambung</span></header>
+<header><span class="logo">SaveMou App</span><nav id="tn"></nav><span class="sp"></span><button class="pip" id="thm" onclick="cycleTheme()">Tema</button><button class="pip hid" id="pipb" onclick="floatWin()">Mengambang</button><span id="st">Belum tersambung</span></header>
 <main id="main">
 <section><div class="w" id="s0"></div></section>
 <section><div class="w" id="s1"></div></section>
@@ -199,30 +219,27 @@ function render(){
   const k=calc();summary(k);calendar(k);catat();if(!E('ch'))cek();settings();miniRender();
 }
 function summary(k){
-  const sisaHari=k.mxT-k.spT,tgT=k.tg[k.tt];
+  const sisaHari=k.mxT-k.spT,tgT=k.tg[k.tt],pp=k.mxT>0?Math.min(100,k.spT/k.mxT*100):100,tp=k.mxT>0?Math.min(100,tgT/k.mxT*100):0;
   const zn=k.spT<=tgT?'Di bawah target':k.spT<=k.mxT+.5?'Di atas target':'Melebihi batas';
-  const p=k.mxT>0?Math.min(1,k.spT/k.mxT):1,C=2*Math.PI*50,rot=(k.mxT>0?Math.min(1,tgT/k.mxT):0)*360;
-  const mxb=Math.max(...k.mx,...k.sp,1);
-  E('s0').innerHTML=`<h2>Ringkasan</h2><div class="top">
-  <div class="card hero"><div class="ring"><svg viewBox="0 0 120 120">
-   <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="10"/>
-   <circle cx="60" cy="60" r="50" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="${p*C} ${C}" transform="rotate(-90 60 60)"/>
-   <line x1="60" y1="2" x2="60" y2="16" stroke="#fff" stroke-width="3" transform="rotate(${rot} 60 60)" opacity=".9"/></svg>
-   <div class="c"><b class="num">${Math.round(p*100)}%</b><small>terpakai</small></div></div>
-   <div class="t"><small>Sisa jatah hari ini</small><div class="big num">${rp(sisaHari)}</div>
-   <small>Batas ${rp(k.mxT)}<br>Target ${rp(tgT)} (garis di cincin)</small><br><span class="pill" style="margin-top:8px">${zn}</span></div></div>
+  const mxb=Math.max(...k.mx,...k.sp,1),ref=k.B/k.n*(Math.max(k.t,0)+1),df=ref>0?Math.round((ref-k.total)/ref*100):0;
+  const qb=(i,l)=>`<button class="qb" onclick="go(${i})"><span><svg viewBox="0 0 24 24">${TABS[i][1]}</svg></span>${l}</button>`;
+  E('s0').innerHTML=`<h2>Ringkasan</h2>
+  <div class="card hero"><small>Sisa jatah hari ini</small><div class="big num">${rp(sisaHari)}</div><span class="pill">${zn}</span>
+  <div class="hb"><i style="width:${pp}%"></i><span style="left:${tp}%"></span></div>
+  <div class="hs"><div><small>Terpakai</small><b class="num">${rp(k.spT)}</b></div><div><small>Target</small><b class="num">${rp(tgT)}</b></div><div><small>Batas</small><b class="num">${rp(k.mxT)}</b></div></div></div>
+  <div class="qa">${qb(2,'Catat')}${qb(3,'Cek beli')}${qb(1,'Kalender')}${qb(4,'Atur')}</div>
+  ${k.today?`<div class="card ban ${df<0?'bad':''}"><b>${df>=0?'Kamu '+df+'% di bawah rencana':'Kamu '+(-df)+'% di atas rencana'}</b><small>Dibanding pembagian rata sampai hari ini. Sisa uang periode ${rp(k.sisa)}.</small></div>`:''}
   <div class="stats">
    <div class="stat"><small>Sisa uang periode</small><b class="num">${rp(k.sisa)}</b></div>
    <div class="stat"><small>Hari tersisa</small><b class="num">${Math.max(0,k.n-k.t)} hari</b></div>
    <div class="stat"><small>Skor kesehatan</small><b class="num">${k.skor}/100</b></div>
    <div class="stat"><small>Hemat vs target</small><b class="num">${rp(k.hemat)}</b></div>
    <div class="stat"><small>Streak di bawah batas</small><b class="num">${k.sM} hari</b></div>
-   <div class="stat"><small>Streak di bawah target</small><b class="num">${k.sT} hari</b></div></div></div>
-  <div class="card"><b>Pengeluaran per hari</b>
-  <div class="bars">${k.sp.map((v,i)=>`<div class="col" title="Hari ${i+1}: ${rp(v)}"><div class="b ${v>k.mx[i]+.5?'er':''}" style="height:${v/mxb*100}%"></div><div class="m" style="bottom:${k.mx[i]/mxb*100}%"></div></div>`).join('')}</div>
-  <div class="leg"><span><i style="background:var(--g)"></i>Pengeluaran</span><span><i style="background:var(--er)"></i>Melebihi batas</span><span><i style="background:var(--tx);opacity:.35;height:3px"></i>Batas harian</span></div></div>
+   <div class="stat"><small>Streak di bawah target</small><b class="num">${k.sT} hari</b></div></div>
   ${catCard(k)}
-  <div class="row"><button class="btn" onclick="go(2)">Catat pengeluaran</button><button class="btn alt" onclick="go(3)">Cek sebelum beli</button></div>`;
+  <div class="card"><b>Tren pengeluaran</b>
+  <div class="bars">${k.sp.map((v,i)=>`<div class="col" title="Hari ${i+1}: ${rp(v)}"><div class="b ${v>k.mx[i]+.5?'er':''}" style="height:${v/mxb*100}%"></div><div class="m" style="bottom:${k.mx[i]/mxb*100}%"></div></div>`).join('')}</div>
+  <div class="leg"><span><i style="background:var(--g)"></i>Pengeluaran</span><span><i style="background:var(--er)"></i>Melebihi batas</span><span><i style="background:var(--tx);opacity:.35;height:3px"></i>Batas harian</span></div></div>`;
 }
 function calendar(k){
   const c=S.cfg,off=(new Date(c.mulai).getDay()+6)%7;
@@ -258,8 +275,11 @@ function delTx(id){if(!confirm('Hapus transaksi ini?'))return;
   queue('Transaksi',[Date.now().toString(36),Date.now(),0,'',id,'hapus']);render();toast('Transaksi dihapus')}
 function catCard(k){const m={};
   S.tx.forEach(x=>{if(x.jenis!=='keluar')return;const i=Math.floor((x.waktu-S.cfg.mulai)/DAY);if(i<0||i>=k.n)return;const c=x.kat||'Lainnya';m[c]=(m[c]||0)+x.jumlah});
-  const e=Object.entries(m).sort((a,b)=>b[1]-a[1]),t=e.reduce((a,b)=>a+b[1],0)||1;
-  return `<div class="card"><b>Pengeluaran per kategori</b>${e.map(([c,v])=>`<div class="cr"><span>${c}</span><div class="pb" style="--zc:#5a55ee"><i style="width:${v/t*100}%"></i></div><span class="num">${rp(v)}</span></div>`).join('')||'<p class="mut">Belum ada pengeluaran periode ini.</p>'}</div>`}
+  const e=Object.entries(m).sort((a,b)=>b[1]-a[1]),t=e.reduce((a,b)=>a+b[1],0),top=e.slice(0,5);
+  let a=0;const stops=top.map(([c,v],i)=>{const s=a;a+=v/t*100;return `var(--c${i+1}) ${s}% ${a}%`});
+  return `<div class="card"><b>Pengeluaran per kategori</b>${t?`<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:14px">
+  <div class="donut" style="background:conic-gradient(${stops.join(',')}${a<99.9?',var(--soft) '+a+'% 100%':''})"><div class="dc"><small>Total</small><b class="num">${rp(t)}</b></div></div>
+  <div class="lg">${top.map(([c,v],i)=>`<div><i style="background:var(--c${i+1})"></i>${c}<span>${Math.round(v/t*100)}%</span></div>`).join('')}</div></div>`:'<p class="mut">Belum ada pengeluaran periode ini.</p>'}</div>`}
 function exportCsv(){const r=[['waktu','jenis','jumlah','kategori','catatan'],...S.tx.map(x=>[new Date(x.waktu).toISOString(),x.jenis,x.jumlah,x.kat,x.cat])];
   const csv=r.map(a=>a.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='keuangan.csv';a.click()}
@@ -333,11 +353,16 @@ async function saveCfg(){
 
 // ---------- Navigasi ----------
 const M=E('main');
-const tabs=TABS.map((t,i)=>`<button class="tb" onclick="go(${i})"><svg viewBox="0 0 24 24">${t[1]}</svg>${t[0]}</button>`).join('');
-E('tn').innerHTML=tabs;E('bn').innerHTML=tabs;
+const tb=i=>`<button class="tb" data-i="${i}" onclick="go(${i})"><svg viewBox="0 0 24 24">${TABS[i][1]}</svg>${TABS[i][0]}</button>`;
+E('tn').innerHTML=[0,1,2,3,4].map(tb).join('');
+E('bn').innerHTML=tb(0)+tb(1)+'<button class="fab" data-i="2" onclick="go(2)" aria-label="Catat"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>'+tb(3)+tb(4);
 function go(i){M.scrollTo({left:i*M.clientWidth})}
-function mark(){const i=Math.round(M.scrollLeft/M.clientWidth);document.querySelectorAll('.tb').forEach((b,j)=>b.classList.toggle('on',i===j%5))}
+function mark(){const i=Math.round(M.scrollLeft/M.clientWidth);document.querySelectorAll('.tb[data-i]').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
 M.addEventListener('scroll',mark);mark();
+const THEMES=['biru','hijau','lime'],TN={biru:'Biru',hijau:'Hijau',lime:'Lime'};
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('jhtheme',t)}catch(e){}E('thm').textContent='Tema: '+TN[t]}
+function cycleTheme(){const c=document.documentElement.dataset.theme||'biru';setTheme(THEMES[(THEMES.indexOf(c)+1)%3])}
+setTheme(localStorage.getItem('jhtheme')||'biru');
 
 // ---------- Mulai ----------
 if(window.documentPictureInPicture)E('pipb').classList.remove('hid');
