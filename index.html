@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <title>SaveMou App</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#0a1126">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jatah">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -25,6 +32,7 @@ header{display:flex;align-items:center;gap:10px;padding:14px 18px}
 .tb.on{color:var(--tx);background:var(--soft)}.tb.on svg{stroke:var(--ring)}
 .pip{border:1px solid var(--bd);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--tx);font:600 13px 'Plus Jakarta Sans',sans-serif;padding:8px 13px;border-radius:99px;cursor:pointer}
 #st{margin-left:auto;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
+#st{cursor:pointer}
 #st:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
 .sp{flex:1}
 main{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;min-height:0;scrollbar-width:none}
@@ -182,9 +190,9 @@ async function sync(){
   S.tg={};(v[2].values||[]).slice(1).forEach(r=>S.tg[+r[0]]=+r[1]);
   save();render();st('Tersinkron '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}));
 }
-function queue(sheet,row){pend.push([sheet,row]);save();if(token&&S.sid)sync().catch(()=>st('Antrean tertunda'))}
+function queue(sheet,row){pend.push([sheet,row]);save();if(S.sid)sync().catch(()=>st('Antrean tertunda'))}
 function ready(){return token&&Date.now()<tokExp-6e4&&S.sid}
-setInterval(()=>{if(ready())sync().catch(()=>{})},20000);
+setInterval(()=>{if(ready())sync().catch(()=>{});else if(S.sid)st('Ketuk untuk menyambung ulang')},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready())sync().catch(()=>{})});
 
 // ---------- Perhitungan ----------
@@ -339,7 +347,7 @@ function settings(force){
   <div class="row"><div><label>Awal siklus harian</label><select id="pj"><option value="6" ${c.jam==6?'selected':''}>Jam 06.00</option><option value="18" ${c.jam==18?'selected':''}>Jam 18.00</option></select></div>
   <div><label>Target ideal default per hari (Rp)</label><input id="pt" type="number" value="${c.target}"></div></div>
   <button class="btn" onclick="saveCfg()">Simpan pengaturan</button></div>
-  <div class="row"><button class="btn alt" onclick="ready()?sync().then(()=>toast('Tersinkron')):alert('Masuk dulu')">Sinkronkan sekarang</button><button class="btn alt" onclick="exportCsv()">Ekspor CSV</button></div>`;
+  <div class="row"><button class="btn alt" onclick="ready()?sync().then(()=>toast('Tersinkron')):reconnect()">Sinkronkan sekarang</button><button class="btn alt" onclick="exportCsv()">Ekspor CSV</button></div>`;
 }
 function syncB(){const b=+E('pb').value,h=+E('ph').value||1;E('pd').value=Math.round(b/h)}
 function syncD(){E('pb').value=Math.round((+E('pd').value||0)*(+E('ph').value||1))}
@@ -365,6 +373,10 @@ function cycleTheme(){const c=document.documentElement.dataset.theme||'biru';set
 setTheme(localStorage.getItem('jhtheme')||'biru');
 
 // ---------- Mulai ----------
+async function reconnect(){try{await getToken('');await boot();toast('Tersambung')}catch(e){toast('Gagal tersambung')}}
+E('st').onclick=()=>{if(!ready())reconnect()};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+{const H={'#catat':2,'#cek':3,'#kalender':1};if(H[location.hash])setTimeout(()=>go(H[location.hash]),400)}
 if(window.documentPictureInPicture)E('pipb').classList.remove('hid');
 E('login').onclick=async()=>{
   try{await getToken('consent');E('gate').classList.add('hid');await boot()}
@@ -372,7 +384,7 @@ E('login').onclick=async()=>{
 window.addEventListener('load',()=>{
   const iv=setInterval(()=>{if(window.google&&google.accounts){clearInterval(iv);
     tc=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,callback:()=>{}})}},200);
-  if(S.cfg){E('gate').classList.add('hid');render();st('Offline, data tersimpan di perangkat')}
+  if(S.cfg){E('gate').classList.add('hid');render();st('Offline · ketuk untuk menyambung')}
 });
 </script>
 </body>
