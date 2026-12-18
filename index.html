@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Jatah Harian</title>
+<title>SaveMou Web App</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,6 +82,9 @@ input:focus,select:focus{outline:2px solid #5a55ee;outline-offset:1px}
 #gate .card{max-width:380px}
 #toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:10}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+.pip{border:1px solid var(--bd);background:var(--card);color:var(--tx);font:600 13px 'Plus Jakarta Sans',sans-serif;padding:8px 12px;border-radius:10px;cursor:pointer}
+.cr{display:grid;grid-template-columns:84px 1fr auto;gap:10px;align-items:center;font-size:13px;margin-top:12px}
+.del{border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;padding:0 4px;line-height:1}
 .hid{display:none!important}
 @media(prefers-reduced-motion:reduce){main{scroll-behavior:auto}#toast{transition:none}}
 </style>
@@ -94,7 +97,7 @@ input:focus,select:focus{outline:2px solid #5a55ee;outline-offset:1px}
 <p id="gerr" class="mut" style="font-size:13px"></p>
 </div></div>
 
-<header><span class="logo">Jatah Harian</span><nav id="tn"></nav><span id="st">Belum tersambung</span></header>
+<header><span class="logo">Jatah Harian</span><nav id="tn"></nav><button class="pip hid" id="pipb" onclick="floatWin()">Jendela mengambang</button><span id="st">Belum tersambung</span></header>
 <main id="main">
 <section><div class="w" id="s0"></div></section>
 <section><div class="w" id="s1"></div></section>
@@ -154,7 +157,8 @@ async function sync(){
   const v=(await api(`${V()}:batchGet?ranges=Config&ranges=Transaksi&ranges=TargetHari`)).valueRanges;
   const cf={};(v[0].values||[]).forEach(r=>cf[r[0]]=Number(r[1]));
   S.cfg=cf.budget!==undefined?cf:null;
-  S.tx=(v[1].values||[]).slice(1).map(r=>({id:r[0],waktu:+r[1],jumlah:+r[2],kat:r[3]||'',cat:r[4]||'',jenis:r[5]}));
+  const rows=(v[1].values||[]).slice(1),vd=new Set(rows.filter(r=>r[5]==='hapus').map(r=>r[4]));
+  S.tx=rows.filter(r=>r[5]!=='hapus'&&!vd.has(r[0])).map(r=>({id:r[0],waktu:+r[1],jumlah:+r[2],kat:r[3]||'',cat:r[4]||'',jenis:r[5]}));
   S.tg={};(v[2].values||[]).slice(1).forEach(r=>S.tg[+r[0]]=+r[1]);
   save();render();st('Tersinkron '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}));
 }
@@ -192,7 +196,7 @@ function calc(extra=0){
 function render(){
   if(!S.cfg){E('s0').innerHTML=`<h2>Selamat datang</h2><div class="card">Atur jumlah uang dan periode kamu dulu di tab Atur.</div>`;
     ['s1','s2','s3'].forEach(i=>E(i).innerHTML=`<div class="card mut">Belum ada pengaturan.</div>`);settings();return}
-  const k=calc();summary(k);calendar(k);catat();if(!E('ch'))cek();settings();
+  const k=calc();summary(k);calendar(k);catat();if(!E('ch'))cek();settings();miniRender();
 }
 function summary(k){
   const sisaHari=k.mxT-k.spT,tgT=k.tg[k.tt];
@@ -217,6 +221,7 @@ function summary(k){
   <div class="card"><b>Pengeluaran per hari</b>
   <div class="bars">${k.sp.map((v,i)=>`<div class="col" title="Hari ${i+1}: ${rp(v)}"><div class="b ${v>k.mx[i]+.5?'er':''}" style="height:${v/mxb*100}%"></div><div class="m" style="bottom:${k.mx[i]/mxb*100}%"></div></div>`).join('')}</div>
   <div class="leg"><span><i style="background:var(--g)"></i>Pengeluaran</span><span><i style="background:var(--er)"></i>Melebihi batas</span><span><i style="background:var(--tx);opacity:.35;height:3px"></i>Batas harian</span></div></div>
+  ${catCard(k)}
   <div class="row"><button class="btn" onclick="go(2)">Catat pengeluaran</button><button class="btn alt" onclick="go(3)">Cek sebelum beli</button></div>`;
 }
 function calendar(k){
@@ -241,13 +246,45 @@ function catat(){
   <button class="btn" onclick="addTx()">Simpan</button></div>
   <div class="card"><b>Terbaru</b><div id="tl"></div></div>`}
   const l=S.tx.slice().sort((a,b)=>b.waktu-a.waktu).slice(0,12);
-  E('tl').innerHTML=l.map(x=>`<div class="tx"><span>${x.kat||'-'} <small>${x.cat}</small></span><b class="num">${x.jenis==='masuk'?'+':'-'}${rp(x.jumlah)}</b></div>`).join('')||'<p class="mut">Belum ada transaksi. Catat yang pertama di atas.</p>';
+  E('tl').innerHTML=l.map(x=>`<div class="tx"><span>${x.kat||'-'} <small>${x.cat}</small></span><span><b class="num">${x.jenis==='masuk'?'+':'-'}${rp(x.jumlah)}</b><button class="del" title="Hapus" onclick="delTx('${x.id}')">×</button></span></div>`).join('')||'<p class="mut">Belum ada transaksi. Catat yang pertama di atas.</p>';
 }
 function setJ(j){jenis=j;E('j1').classList.toggle('on',j==='keluar');E('j2').classList.toggle('on',j==='masuk')}
+function addRaw(a,kat,cat,j){const t={id:Date.now().toString(36),waktu:Date.now(),jumlah:a,kat,cat,jenis:j};
+  S.tx.push(t);queue('Transaksi',[t.id,t.waktu,t.jumlah,t.kat,t.cat,t.jenis]);render();toast(j==='masuk'?'Pemasukan dicatat':'Pengeluaran dicatat')}
 function addTx(){const a=Number(E('ta').value);if(!a||a<=0)return;
-  const t={id:Date.now().toString(36),waktu:Date.now(),jumlah:a,kat:E('tk').value,cat:E('tc').value,jenis};
-  S.tx.push(t);queue('Transaksi',[t.id,t.waktu,t.jumlah,t.kat,t.cat,t.jenis]);
-  E('ta').value='';E('tc').value='';render();toast(jenis==='masuk'?'Pemasukan dicatat':'Pengeluaran dicatat')}
+  addRaw(a,E('tk').value,E('tc').value,jenis);E('ta').value='';E('tc').value=''}
+function delTx(id){if(!confirm('Hapus transaksi ini?'))return;
+  S.tx=S.tx.filter(x=>x.id!==id);
+  queue('Transaksi',[Date.now().toString(36),Date.now(),0,'',id,'hapus']);render();toast('Transaksi dihapus')}
+function catCard(k){const m={};
+  S.tx.forEach(x=>{if(x.jenis!=='keluar')return;const i=Math.floor((x.waktu-S.cfg.mulai)/DAY);if(i<0||i>=k.n)return;const c=x.kat||'Lainnya';m[c]=(m[c]||0)+x.jumlah});
+  const e=Object.entries(m).sort((a,b)=>b[1]-a[1]),t=e.reduce((a,b)=>a+b[1],0)||1;
+  return `<div class="card"><b>Pengeluaran per kategori</b>${e.map(([c,v])=>`<div class="cr"><span>${c}</span><div class="pb" style="--zc:#5a55ee"><i style="width:${v/t*100}%"></i></div><span class="num">${rp(v)}</span></div>`).join('')||'<p class="mut">Belum ada pengeluaran periode ini.</p>'}</div>`}
+function exportCsv(){const r=[['waktu','jenis','jumlah','kategori','catatan'],...S.tx.map(x=>[new Date(x.waktu).toISOString(),x.jenis,x.jumlah,x.kat,x.cat])];
+  const csv=r.map(a=>a.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='keuangan.csv';a.click()}
+// ---------- Jendela mengambang (Chrome/Edge desktop) ----------
+let PW=null;
+async function floatWin(){
+  if(!window.documentPictureInPicture)return toast('Browser ini belum mendukung');
+  if(PW){PW.close();PW=null;return}
+  try{
+    const w=await documentPictureInPicture.requestWindow({width:290,height:300});PW=w;
+    document.querySelectorAll('style,link[rel=stylesheet]').forEach(n=>w.document.head.appendChild(n.cloneNode(true)));
+    w.document.body.style.cssText='display:block;padding:14px;margin:0;height:auto';
+    w.document.body.innerHTML='<div class="logo" style="margin-bottom:8px">Jatah Harian</div><div id="mt"></div><div class="row" style="margin-top:14px"><input id="ma" type="number" inputmode="numeric" placeholder="Catat pengeluaran"><button class="btn" id="mq" style="margin:0;flex:none;padding:0 18px">+</button></div>';
+    const q=()=>{const i=w.document.getElementById('ma'),a=Number(i.value);if(a>0){addRaw(a,'Lainnya','','keluar');i.value=''}};
+    w.document.getElementById('mq').onclick=q;
+    w.document.getElementById('ma').onkeydown=e=>{if(e.key==='Enter')q()};
+    w.addEventListener('pagehide',()=>{PW=null});miniRender();
+  }catch(e){toast('Gagal membuka jendela')}
+}
+function miniRender(){
+  if(!PW||!S.cfg)return;const k=calc(),tg=k.tg[k.tt],p=k.mxT>0?Math.min(100,k.spT/k.mxT*100):100,tp=k.mxT>0?Math.min(100,tg/k.mxT*100):0;
+  const zc=k.spT>k.mxT+.5?'var(--er)':k.spT>tg?'var(--wa)':'var(--ok)';
+  PW.document.getElementById('mt').innerHTML=`<small>Sisa jatah hari ini</small><div class="num" style="font-size:30px;font-weight:700">${rp(k.mxT-k.spT)}</div>
+  <div class="pb" style="height:8px;margin:10px 0 8px;position:relative;--zc:${zc}"><i style="width:${p}%"></i><span style="position:absolute;left:${tp}%;top:0;bottom:0;width:2px;background:var(--tx);opacity:.5"></span></div>
+  <small>Terpakai ${rp(k.spT)} · batas ${rp(k.mxT)}<br>Target ${rp(tg)} · sisa periode ${rp(k.sisa)}</small>`}
 function cek(){
   E('s3').innerHTML=`<h2>Cek sebelum beli</h2><div class="card">
   <label>Harga (Rp)</label><input id="ch" type="number" inputmode="numeric" min="0">
@@ -282,7 +319,7 @@ function settings(force){
   <div class="row"><div><label>Awal siklus harian</label><select id="pj"><option value="6" ${c.jam==6?'selected':''}>Jam 06.00</option><option value="18" ${c.jam==18?'selected':''}>Jam 18.00</option></select></div>
   <div><label>Target ideal default per hari (Rp)</label><input id="pt" type="number" value="${c.target}"></div></div>
   <button class="btn" onclick="saveCfg()">Simpan pengaturan</button></div>
-  <button class="btn alt" onclick="ready()?sync().then(()=>toast('Tersinkron')):alert('Masuk dulu')">Sinkronkan sekarang</button>`;
+  <div class="row"><button class="btn alt" onclick="ready()?sync().then(()=>toast('Tersinkron')):alert('Masuk dulu')">Sinkronkan sekarang</button><button class="btn alt" onclick="exportCsv()">Ekspor CSV</button></div>`;
 }
 function syncB(){const b=+E('pb').value,h=+E('ph').value||1;E('pd').value=Math.round(b/h)}
 function syncD(){E('pb').value=Math.round((+E('pd').value||0)*(+E('ph').value||1))}
@@ -303,6 +340,7 @@ function mark(){const i=Math.round(M.scrollLeft/M.clientWidth);document.querySel
 M.addEventListener('scroll',mark);mark();
 
 // ---------- Mulai ----------
+if(window.documentPictureInPicture)E('pipb').classList.remove('hid');
 E('login').onclick=async()=>{
   try{await getToken('consent');E('gate').classList.add('hid');await boot()}
   catch(e){E('gerr').textContent='Gagal masuk: '+(e.message||e).slice(0,120)}};
